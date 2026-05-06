@@ -1,0 +1,14 @@
+{
+  "name": "shawarma-minadoor-crm",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node --experimental-sqlite server.js",
+    "qa:demo": "node scripts/demo-qa.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.1",
+    "express": "^4.18.2",
+    "sql.js": "^1.12.0",
+    "ws": "^8.16.0"
+  }
+}

@@ -1,0 +1,2127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shawarma Minadoor — CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Syne+Mono&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #050508;
+  --surface: #0a0a12;
+  --card: #0f0f1a;
+  --border: rgba(0,200,255,0.12);
+  --cyan: #00d4ff;
+  --cyan-dim: #0099cc;
+  --gold: #ffb800;
+  --gold-dim: #cc8800;
+  --green: #00ff88;
+  --red: #ff4466;
+  --orange: #ff8800;
+  --white: #f0f4ff;
+  --muted: rgba(240,244,255,0.35);
+  --glow-cyan: 0 0 20px rgba(0,212,255,0.35), 0 0 60px rgba(0,212,255,0.1);
+  --glow-gold: 0 0 20px rgba(255,184,0,0.4), 0 0 60px rgba(255,184,0,0.1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Tajawal', sans-serif;
+  line-height: 1.45;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Subtle grid background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── HEADER ─── */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(5,5,8,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--cyan), #0066ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  box-shadow: var(--glow-cyan);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.logo-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.logo-text {
+  line-height: 1;
+}
+
+.logo-text .ar {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  background: linear-gradient(90deg, var(--cyan), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.logo-text .en {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.header-status {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.ws-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-family: 'Syne Mono', monospace;
+  color: var(--muted);
+}
+
+.ws-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: all 0.3s;
+}
+
+.ws-dot.live {
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+  animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.btn-demo {
+  padding: 8px 18px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+  border: none;
+  border-radius: 8px;
+  color: #000;
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: var(--glow-gold);
+}
+
+.btn-demo:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 30px rgba(255,184,0,0.5);
+}
+
+.btn-demo:active { transform: translateY(0); }
+.btn-demo:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.lang-btn {
+  margin-left: 12px;
+  padding: 8px 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--white);
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.lang-btn:hover { border-color: var(--cyan); }
+.lang-btn .active-lang { color: var(--cyan); font-weight: 700; }
+
+.btn-summary {
+  padding: 8px 14px;
+  background: rgba(0,212,255,0.12);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--white);
+  font-family: 'Tajawal', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-summary:hover { border-color: var(--cyan); }
+
+/* ─── STATS BAR ─── */
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 1;
+}
+
+.stat-item {
+  background: var(--surface);
+  padding: 14px 24px;
+  text-align: center;
+  transition: background 0.3s;
+}
+
+.stat-item:hover { background: var(--card); }
+
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+  transition: all 0.4s;
+}
+
+.stat-num.cyan { color: var(--cyan); text-shadow: var(--glow-cyan); }
+.stat-num.gold { color: var(--gold); text-shadow: var(--glow-gold); }
+.stat-num.green { color: var(--green); }
+.stat-num.orange { color: var(--orange); }
+
+.stat-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+  font-family: 'Syne', sans-serif;
+  margin-top: 3px;
+}
+
+/* ─── MAIN LAYOUT ─── */
+.main {
+  display: grid;
+  grid-template-columns: 300px 1fr 340px;
+  gap: 0;
+  height: calc(100vh - 64px - 57px);
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── PANEL BASE ─── */
+.panel {
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel:first-child { border-left: none; }
+
+.panel-header {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.panel-title {
+  font-size: 12px;
+  font-family: 'Syne', sans-serif;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.panel-body {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* ─── CUSTOMERS LIST ─── */
+.search-wrap {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.search-input {
+  width: 100%;
+  background: rgba(0,212,255,0.05);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: var(--white);
+  font-family: 'Tajawal', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-input::placeholder { color: var(--muted); }
+.search-input:focus { border-color: var(--cyan); }
+
+.customer-item {
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(0,212,255,0.06);
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.customer-item:hover { background: rgba(0,212,255,0.05); }
+.customer-item.active { background: rgba(0,212,255,0.1); border-inline-start: 2px solid var(--cyan); }
+
+.customer-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(0,212,255,0.3), rgba(0,102,255,0.3));
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  color: var(--cyan);
+  font-weight: 700;
+  font-family: 'Syne', sans-serif;
+}
+
+.customer-info { flex: 1; min-width: 0; }
+
+.customer-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.customer-phone {
+  font-size: 12px;
+  color: var(--muted);
+  font-family: 'Syne Mono', monospace;
+  direction: ltr;
+  unicode-bidi: bidi-override;
+}
+
+.customer-badges {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+  max-width: 90px;
+}
+
+.customer-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.customer-action-btn {
+  border: 1px solid var(--border);
+  background: rgba(0,212,255,0.08);
+  color: var(--white);
+  border-radius: 6px;
+  font-size: 10px;
+  padding: 4px 6px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.customer-action-btn:hover { border-color: var(--cyan); }
+.customer-action-btn.delete {
+  background: rgba(255,68,102,0.08);
+}
+.customer-action-btn.delete:hover { border-color: var(--red); color: var(--red); }
+}
+
+.badge {
+  font-size: 9px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'Syne Mono', monospace;
+  white-space: nowrap;
+}
+
+.badge.orders { background: rgba(255,184,0,0.15); color: var(--gold); border: 1px solid rgba(255,184,0,0.3); }
+.badge.calls { background: rgba(0,212,255,0.1); color: var(--cyan); border: 1px solid rgba(0,212,255,0.2); }
+
+/* ─── CENTER PANEL ─── */
+.center-panel {
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── INCOMING CALL OVERLAY ─── */
+#call-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5,5,8,0.85);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+#call-popup.visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.call-card {
+  background: var(--card);
+  border: 1px solid var(--cyan);
+  border-radius: 20px;
+  padding: 36px 44px;
+  width: 500px;
+  max-width: 95vw;
+  box-shadow: var(--glow-cyan), 0 40px 80px rgba(0,0,0,0.8);
+  transform: translateY(-20px) scale(0.96);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+}
+
+#call-popup.visible .call-card {
+  transform: translateY(0) scale(1);
+}
+
+.call-ring {
+  position: absolute;
+  inset: -1px;
+  border-radius: 21px;
+  border: 2px solid var(--cyan);
+  animation: ring-pulse 1.5s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ring-pulse {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.04); opacity: 0; }
+}
+
+.call-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.call-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--cyan), #0066ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  box-shadow: var(--glow-cyan);
+  animation: phone-ring 0.6s ease-in-out infinite alternate;
+  flex-shrink: 0;
+}
+
+@keyframes phone-ring {
+  0% { transform: rotate(-10deg); }
+  100% { transform: rotate(10deg); }
+}
+
+.call-header-text { flex: 1; }
+
+.call-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--cyan);
+  font-family: 'Syne', sans-serif;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.call-phone {
+  font-size: 22px;
+  font-family: 'Syne Mono', monospace;
+  color: var(--white);
+  direction: ltr;
+  unicode-bidi: bidi-override;
+}
+
+.call-is-returning {
+  font-size: 12px;
+  color: var(--gold);
+  margin-top: 4px;
+  display: none;
+}
+
+.call-history-box {
+  background: rgba(0,212,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 20px;
+  display: none;
+}
+
+.call-history-box .history-title {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  font-family: 'Syne', sans-serif;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.prev-order-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.prev-order-item:last-child { border-bottom: none; }
+.prev-order-item .order-txt { color: var(--white); }
+
+.call-form { display: flex; flex-direction: column; gap: 12px; }
+
+.form-row { display: flex; gap: 10px; }
+
+.field-group { display: flex; flex-direction: column; gap: 5px; flex: 1; }
+
+.field-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-family: 'Syne', sans-serif;
+}
+
+.field-input, .field-textarea {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: var(--white);
+  font-family: 'Tajawal', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+}
+
+.field-input:focus, .field-textarea:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 2px rgba(0,212,255,0.1);
+}
+
+.field-textarea { resize: none; min-height: 70px; }
+
+.call-actions { display: flex; gap: 10px; margin-top: 4px; }
+
+.btn-save {
+  flex: 1;
+  padding: 13px;
+  background: linear-gradient(135deg, var(--cyan), #0066ff);
+  border: none;
+  border-radius: 10px;
+  color: #000;
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: var(--glow-cyan);
+}
+
+.btn-save:hover { transform: translateY(-1px); filter: brightness(1.1); }
+.btn-save:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.btn-dismiss {
+  padding: 13px 20px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--muted);
+  font-family: 'Tajawal', sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-dismiss:hover { border-color: var(--red); color: var(--red); }
+
+/* ─── CENTER CONTENT (orders feed) ─── */
+.activity-feed { padding: 0; }
+
+.order-row {
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(0,212,255,0.06);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  animation: slide-in 0.3s ease;
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.order-status-badge {
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-family: 'Syne Mono', monospace;
+  cursor: pointer;
+  border: 1px solid;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.2s;
+  margin-top: 2px;
+}
+
+.status-pending { color: var(--orange); border-color: var(--orange); background: rgba(255,136,0,0.1); }
+.status-preparing { color: var(--cyan); border-color: var(--cyan); background: rgba(0,212,255,0.1); }
+.status-ready { color: var(--gold); border-color: var(--gold); background: rgba(255,184,0,0.1); }
+.status-done { color: var(--green); border-color: var(--green); background: rgba(0,255,136,0.1); }
+
+.order-info { flex: 1; min-width: 0; }
+
+.order-customer-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.order-items {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.order-total {
+  font-family: 'Syne Mono', monospace;
+  font-size: 12px;
+  color: var(--gold);
+  margin-top: 3px;
+}
+
+.order-time {
+  font-size: 10px;
+  color: var(--muted);
+  font-family: 'Syne Mono', monospace;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.empty-state {
+  padding: 60px 20px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.empty-state .empty-icon { font-size: 48px; margin-bottom: 14px; opacity: 0.4; }
+.empty-state p { font-size: 13px; line-height: 1.7; }
+
+/* ─── RIGHT PANEL ─── */
+.order-form-panel { background: var(--surface); }
+
+.selected-customer-bar {
+  padding: 14px 18px;
+  background: rgba(0,212,255,0.06);
+  border-bottom: 1px solid var(--border);
+  display: none;
+  align-items: center;
+  gap: 10px;
+}
+
+.selected-customer-bar.visible { display: flex; }
+
+.selected-cust-name {
+  font-size: 13px;
+  font-weight: 600;
+  flex: 1;
+  color: var(--cyan);
+}
+
+.selected-cust-phone {
+  font-size: 11px;
+  color: var(--muted);
+  font-family: 'Syne Mono', monospace;
+  direction: ltr;
+  unicode-bidi: bidi-override;
+}
+
+.btn-clear-sel {
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 16px;
+  padding: 2px 6px;
+}
+
+.btn-clear-sel:hover { color: var(--red); }
+
+.order-form-body { padding: 20px 18px; display: flex; flex-direction: column; gap: 14px; }
+
+.order-quick-btns {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.quick-item-btn {
+  padding: 9px 10px;
+  background: rgba(255,184,0,0.08);
+  border: 1px solid rgba(255,184,0,0.2);
+  border-radius: 8px;
+  color: var(--gold);
+  font-family: 'Tajawal', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+}
+
+.quick-item-btn:hover {
+  background: rgba(255,184,0,0.18);
+  border-color: var(--gold);
+}
+
+.quick-item-btn:active { transform: scale(0.96); }
+
+#order-items-input {
+  min-height: 90px;
+  font-size: 13px;
+  direction: rtl;
+}
+
+.btn-submit-order {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+  border: none;
+  border-radius: 10px;
+  color: #000;
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 900;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: var(--glow-gold);
+}
+
+.btn-submit-order:hover { transform: translateY(-1px); filter: brightness(1.1); }
+.btn-submit-order:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+.customer-orders-mini { padding: 0 18px 18px; }
+
+.mini-orders-title {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-family: 'Syne', sans-serif;
+  padding: 14px 0 10px;
+  border-top: 1px solid var(--border);
+  margin-top: 4px;
+}
+
+.mini-order-row {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+
+.mini-order-row:last-child { border-bottom: none; }
+.mini-order-items { color: var(--white); }
+.mini-order-meta { color: var(--muted); font-size: 10px; font-family: 'Syne Mono', monospace; }
+
+/* ─── TOAST ─── */
+#toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--card);
+  border: 1px solid var(--green);
+  color: var(--green);
+  padding: 10px 24px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-family: 'Syne', sans-serif;
+  opacity: 0;
+  transition: all 0.3s;
+  z-index: 2000;
+  box-shadow: 0 0 20px rgba(0,255,136,0.2);
+  pointer-events: none;
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* ─── ANIMATIONS ─── */
+@keyframes number-flash {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.stat-num.flash { animation: number-flash 0.4s ease 3; }
+
+.no-results {
+  padding: 30px 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.demo-toolbar {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(10,10,18,0.92);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: var(--glow-cyan);
+}
+
+.demo-toolbar .demo-title {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-family: 'Syne', sans-serif;
+}
+
+.demo-btn {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: var(--card);
+  color: var(--white);
+  font-size: 12px;
+  font-family: 'Tajawal', sans-serif;
+  cursor: pointer;
+}
+
+.demo-btn:hover { border-color: var(--cyan); }
+.demo-btn.vip { border-color: rgba(255,184,0,0.4); color: var(--gold); }
+
+.summary-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  background: rgba(5,5,8,0.88);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.summary-modal.visible { display: flex; }
+
+.summary-card {
+  width: min(820px, 92vw);
+  max-height: 84vh;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 16px;
+}
+
+.summary-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+
+.summary-json {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: 'Syne Mono', monospace;
+  font-size: 13px;
+  color: var(--white);
+  background: rgba(0,0,0,0.2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+@media (max-width: 1200px) {
+  .main {
+    grid-template-columns: 270px 1fr 320px;
+  }
+}
+
+@media (max-width: 980px) {
+  header {
+    height: auto;
+    padding: 10px 14px;
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+  }
+  .header-status {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .stats-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .main {
+    height: auto;
+    min-height: calc(100vh - 64px);
+    grid-template-columns: 1fr;
+  }
+  .panel {
+    border-left: none;
+    border-top: 1px solid var(--border);
+    min-height: 320px;
+  }
+  .demo-toolbar {
+    right: 10px;
+    bottom: 10px;
+    max-width: 90vw;
+  }
+}
+
+@media (max-width: 640px) {
+  .stats-bar {
+    grid-template-columns: 1fr;
+  }
+  .call-card {
+    padding: 18px;
+    width: 96vw;
+  }
+  .order-quick-btns {
+    grid-template-columns: 1fr;
+  }
+  .customer-badges {
+    max-width: 120px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── INCOMING CALL POPUP ─── -->
+<div id="call-popup">
+  <div class="call-card">
+    <div class="call-ring"></div>
+    <div class="call-top">
+      <div class="call-icon">📞</div>
+      <div class="call-header-text">
+        <div class="call-label" id="popup-call-label" data-i18n="incoming_call">Incoming call</div>
+        <div class="call-phone" id="popup-phone">—</div>
+        <div class="call-is-returning" id="popup-returning" data-i18n="returning_customer">⭐ Returning customer</div>
+      </div>
+    </div>
+
+    <div class="call-history-box" id="popup-history-box">
+      <div class="history-title" id="popup-history-title" data-i18n="previous_orders">Previous orders</div>
+      <div id="popup-history-list"></div>
+    </div>
+
+    <div class="call-form">
+      <input type="hidden" id="popup-customer-id">
+      <div class="form-row">
+        <div class="field-group">
+          <div class="field-label" id="popup-name-label" data-i18n="customer_name">Customer name</div>
+          <input class="field-input" id="popup-name" data-i18n-placeholder="customer_name_placeholder" placeholder="Customer name" type="text" autocomplete="off">
+        </div>
+      </div>
+      <div class="field-group">
+        <div class="field-label" id="popup-order-label" data-i18n="order">Order</div>
+        <textarea class="field-textarea" id="popup-order" data-i18n-placeholder="order_placeholder" placeholder="Order details..."></textarea>
+      </div>
+      <div class="form-row">
+        <div class="field-group">
+          <div class="field-label" id="popup-total-label" data-i18n="total_da">Total (DA)</div>
+          <input class="field-input" id="popup-total" data-i18n-placeholder="total_placeholder" placeholder="0 DA" type="text">
+        </div>
+      </div>
+      <div class="call-actions">
+        <button class="btn-save" id="btn-save-call" data-i18n="save_customer_order" onclick="saveCallData()">💾 Save customer and order</button>
+        <button class="btn-dismiss" id="btn-dismiss-call" data-i18n="dismiss" onclick="dismissCall()">✕ Dismiss</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── HEADER ─── -->
+<header>
+  <div class="logo-area">
+    <div class="logo-icon">
+      <img src="/logo.png" alt="Shawarma Minadoor" onerror="this.style.display='none'; this.parentElement.textContent='👨‍🍳';">
+    </div>
+    <div class="logo-text">
+      <div class="ar" data-i18n="brand_ar">Shawarma Minadoor</div>
+      <div class="en" data-i18n="brand_subtitle">CRM · Live Dashboard</div>
+    </div>
+  </div>
+  <div class="header-status">
+    <div class="ws-indicator">
+      <div class="ws-dot" id="ws-dot"></div>
+      <span id="ws-label" data-i18n="ws_connected">Connected...</span>
+    </div>
+    <button class="btn-demo" id="btn-demo-call" data-i18n="simulate_call" onclick="triggerDemoCall()">📞 Simulate call</button>
+    <button class="btn-summary" id="btn-download-summary" data-i18n="download_summary" onclick="downloadTodaySummary()">Download summary</button>
+    <button class="lang-btn" id="btn-lang" onclick="toggleLang()">
+      <span id="lang-fr">FR</span> /
+      <span id="lang-ar" class="active-lang" data-i18n="lang_ar_short">AR</span>
+    </button>
+  </div>
+</header>
+
+<!-- ─── STATS BAR ─── -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num cyan" id="stat-customers">0</div>
+    <div class="stat-label" id="label-stat-customers" data-i18n="customers">Customers</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num gold" id="stat-orders">0</div>
+    <div class="stat-label" id="label-stat-orders" data-i18n="orders">Orders</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num orange" id="stat-pending">0</div>
+    <div class="stat-label" id="label-stat-pending" data-i18n="pending_orders">Pending</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num green" id="stat-calls">0</div>
+    <div class="stat-label" id="label-stat-calls" data-i18n="calls_today">Calls today</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num gold" id="stat-cash">0 DA</div>
+    <div class="stat-label" id="cash-label" data-i18n="cash_today">Cash today</div>
+  </div>
+</div>
+
+<!-- ─── MAIN LAYOUT ─── -->
+<div class="main">
+
+  <!-- ─── LEFT: Customers ─── -->
+  <div class="panel">
+    <div class="panel-header">
+      <span class="panel-title" id="title-customers" data-i18n="customers">Customers</span>
+      <span id="cust-count" style="font-size:11px;color:var(--muted);font-family:'Syne Mono',monospace">0</span>
+    </div>
+    <div class="search-wrap">
+      <input class="search-input" id="search-input" data-i18n-placeholder="search_placeholder" placeholder="Search by name or phone..." oninput="filterCustomers(this.value)">
+    </div>
+    <div class="panel-body" id="customers-list">
+      <div class="empty-state">
+        <div class="empty-icon">👥</div>
+        <p data-i18n-html="no_customers">No customers yet<br>wait for first call</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── CENTER: Orders Feed ─── -->
+  <div class="panel center-panel">
+    <div class="panel-header">
+      <span class="panel-title" id="title-orders-feed" data-i18n="orders_feed">Orders feed</span>
+      <span style="font-size:10px;color:var(--muted);font-family:'Syne Mono'" id="label-live" data-i18n="live_label">LIVE</span>
+    </div>
+    <div class="panel-body" id="orders-feed">
+      <div class="empty-state">
+        <div class="empty-icon">🌙</div>
+        <p data-i18n-html="no_orders">No orders yet<br>click "Simulate call" to test</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── RIGHT: Order Form ─── -->
+  <div class="panel order-form-panel">
+    <div class="panel-header">
+      <span class="panel-title" id="title-add-order" data-i18n="add_order">Add order</span>
+    </div>
+
+    <div class="selected-customer-bar" id="selected-customer-bar">
+      <div style="flex:1">
+        <div class="selected-cust-name" id="sel-name">—</div>
+        <div class="selected-cust-phone" id="sel-phone">—</div>
+      </div>
+      <button class="btn-clear-sel" onclick="clearSelectedCustomer()">✕</button>
+    </div>
+
+    <div class="panel-body">
+      <div class="order-form-body">
+        <div>
+          <div class="field-label" id="label-quick-pick" data-i18n="quick_pick" style="margin-bottom:8px">Quick pick</div>
+          <div class="order-quick-btns">
+            <button class="quick-item-btn" id="quick-chicken" onclick="addToOrderKey('item_chicken')">🫓 Shawarma chicken</button>
+            <button class="quick-item-btn" id="quick-meat" onclick="addToOrderKey('item_meat')">🥩 Shawarma meat</button>
+            <button class="quick-item-btn" id="quick-sandwich" onclick="addToOrderKey('item_sandwich')">🥙 Sandwich</button>
+            <button class="quick-item-btn" id="quick-salad" onclick="addToOrderKey('item_salad')">🥗 Salad</button>
+            <button class="quick-item-btn" id="quick-meal" onclick="addToOrderKey('item_meal')">🍽️ Full meal</button>
+            <button class="quick-item-btn" id="quick-drink" onclick="addToOrderKey('item_drink')">🥤 Drink</button>
+            <button class="quick-item-btn" id="quick-kunafa" onclick="addToOrderKey('item_kunafa')">🍯 Kunafa</button>
+            <button class="quick-item-btn" id="quick-icecream" onclick="addToOrderKey('item_icecream')">🍨 Ice cream</button>
+            <button class="quick-item-btn" id="quick-orange-juice" onclick="addToOrderKey('item_orange_juice')">🍊 Orange juice</button>
+            <button class="quick-item-btn" id="quick-lemon-mint" onclick="addToOrderKey('item_lemon_mint')">🍋 Lemon mint</button>
+            <button class="quick-item-btn" id="quick-pomegranate-juice" onclick="addToOrderKey('item_pomegranate_juice')">🧃 Pomegranate juice</button>
+            <button class="quick-item-btn" id="quick-cocktail-juice" onclick="addToOrderKey('item_cocktail_juice')">🥤 Cocktail juice</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label" id="label-order-details" data-i18n="order_details">Order details</div>
+          <textarea class="field-textarea" id="order-items-input" data-i18n-placeholder="order_input_placeholder" placeholder="Write order here..."></textarea>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label" id="label-order-total" data-i18n="order_total">Total amount (DA)</div>
+          <input class="field-input" id="order-total-input" data-i18n-placeholder="order_total_placeholder" placeholder="0 DA" type="text">
+        </div>
+
+        <button class="btn-submit-order" id="btn-submit-order" data-i18n="submit_order" onclick="submitOrder()" disabled>
+          Confirm order ➔
+        </button>
+      </div>
+
+      <div class="customer-orders-mini" id="customer-orders-mini" style="display:none">
+        <div class="mini-orders-title" id="mini-orders-title" data-i18n="customer_orders">Customer orders</div>
+        <div id="mini-orders-list"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ─── TOAST ─── -->
+<div id="toast"></div>
+
+<div class="demo-toolbar" id="demo-toolbar" style="display:none">
+  <div class="demo-title" data-i18n="demo_toolbar_title">Demo scripts</div>
+  <button class="demo-btn" data-i18n="demo_new_customer" onclick="triggerScenarioCall('new')">New customer call</button>
+  <button class="demo-btn" data-i18n="demo_repeat" onclick="triggerScenarioCall('repeat')">Repeat caller</button>
+  <button class="demo-btn vip" data-i18n="demo_vip" onclick="triggerScenarioCall('vip')">VIP caller</button>
+</div>
+
+<div class="summary-modal" id="summary-modal">
+  <div class="summary-card">
+    <div class="summary-actions">
+      <button class="btn-summary" data-i18n="download_json" onclick="downloadSummaryJson()">Download JSON</button>
+      <button class="btn-summary" data-i18n="close" onclick="closeSummaryModal()">Close</button>
+    </div>
+    <div class="summary-json" id="summary-json"></div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════
+//  STATE
+// ════════════════════════════════════
+let allCustomers = [];
+let allOrders = [];
+let selectedCustomer = null;
+let currentCallData = null;
+let ws = null;
+let currentLang = 'ar';
+let savingCall = false;
+let orderSubmitting = false;
+const DEMO_MODE = true;
+const DEMO_PHONES = {
+  repeat: '+213550123456',
+  vip: '+213770994431'
+};
+let latestSummaryPayload = null;
+let cashAnimationFrame = null;
+let cashDisplayedValue = 0;
+
+const TEXTS = {
+  ar: {
+    ws_connected: 'متصل',
+    ws_reconnecting: 'إعادة الاتصال...',
+    lang_ar_short: 'ع',
+    brand_ar: 'شاورما مينادور',
+    brand_subtitle: 'CRM · لوحة مباشرة',
+    incoming_call: 'اتصال وارد',
+    returning_customer: '⭐ عميل قديم',
+    previous_orders: 'طلبات سابقة',
+    customer_name: 'اسم العميل',
+    customer_name_placeholder: 'أدخل الاسم...',
+    order: 'الطلب',
+    order_placeholder: 'شاورما دجاج × 2، ساندويش فلافل...',
+    total_da: 'المبلغ (دج)',
+    total_placeholder: '0 دج',
+    save_customer_order: '💾 حفظ العميل والطلب',
+    dismiss: '✕ إلغاء',
+    simulate_call: '📞 محاكاة اتصال',
+    download_summary: 'تنزيل الملخص',
+    download_json: 'تحميل JSON',
+    close: 'إغلاق',
+    demo_toolbar_title: 'سكريبتات العرض',
+    demo_new_customer: 'اتصال عميل جديد',
+    demo_repeat: 'عميل متكرر',
+    demo_vip: 'عميل VIP',
+    customers: 'العملاء',
+    live_label: 'مباشر',
+    orders: 'الطلبات',
+    pending_orders: 'قيد التنفيذ',
+    calls_today: 'اتصالات اليوم',
+    cash_today: 'علبة اليوم',
+    search_placeholder: 'ابحث بالاسم أو الرقم...',
+    orders_feed: 'سجل الطلبات',
+    add_order: 'إضافة طلب',
+    quick_pick: 'اختيار سريع',
+    order_details: 'تفاصيل الطلب',
+    order_total: 'المبلغ الإجمالي (دج)',
+    submit_order: 'ثبّت الطلب ➔',
+    customer_orders: 'طلبات هذا العميل',
+    quick_chicken: '🫓 شاورما دجاج',
+    quick_meat: '🥩 شاورما لحم',
+    quick_sandwich: '🥙 ساندويش',
+    quick_salad: '🥗 سلطة',
+    quick_meal: '🍽️ وجبة كاملة',
+    quick_drink: '🥤 مشروب',
+    quick_kunafa: '🍯 كنافة',
+    quick_icecream: '🍨 آيس كريم',
+    quick_orange_juice: '🍊 عصير برتقال',
+    quick_lemon_mint: '🍋 ليمون نعناع',
+    quick_pomegranate_juice: '🧃 عصير رمان',
+    quick_cocktail_juice: '🥤 كوكتيل عصير',
+    item_chicken: 'شاورما دجاج',
+    item_meat: 'شاورما لحم',
+    item_sandwich: 'ساندويش',
+    item_salad: 'سلطة',
+    item_meal: 'وجبة كاملة',
+    item_drink: 'مشروب',
+    item_kunafa: 'كنافة',
+    item_icecream: 'آيس كريم',
+    item_orange_juice: 'عصير برتقال',
+    item_lemon_mint: 'ليمون نعناع',
+    item_pomegranate_juice: 'عصير رمان',
+    item_cocktail_juice: 'كوكتيل عصير',
+    order_input_placeholder: 'اكتب الطلب هنا...',
+    order_total_placeholder: '0 دج',
+    no_customers: 'لا يوجد عملاء بعد<br>انتظر أول اتصال',
+    no_orders: 'لا توجد طلبات حتى الآن<br>اضغط "محاكاة اتصال" لاختبار النظام',
+    unnamed: 'بدون اسم',
+    orders_badge: '🛍',
+    calls_badge: '📞',
+    now: 'الآن',
+    min_short: 'د',
+    hour_short: 'س',
+    status_pending: '⏳ بانتظار',
+    status_preparing: '🔥 تحضير',
+    status_ready: '✅ جاهز',
+    status_done: '📦 تم',
+    toast_saved_customer: '✅ تم حفظ العميل',
+    toast_saved_both: '✅ تم حفظ العميل والطلب',
+    toast_enter_order: '❌ أدخل تفاصيل الطلب',
+    toast_saved_order: '✅ تم حفظ الطلب',
+    toast_summary_error: '❌ فشل تحميل ملخص اليوم',
+    toast_summary_ready: '✅ تم تجهيز ملخص اليوم',
+    customer_edit_prompt: 'اكتب اسم العميل الجديد',
+    customer_edit_title: 'تعديل العميل',
+    customer_delete_confirm: 'هل تريد حذف هذا العميل مع كل طلباته وسجلات الاتصالات؟',
+    toast_customer_updated: '✅ تم تعديل العميل',
+    toast_customer_deleted: '✅ تم حذف العميل',
+    action_edit: 'تعديل',
+    action_delete: 'حذف',
+    cash_suffix: 'دج'
+  },
+  fr: {
+    ws_connected: 'Connecté',
+    ws_reconnecting: 'Reconnexion...',
+    lang_ar_short: 'AR',
+    brand_ar: 'Shawarma Minadoor',
+    brand_subtitle: 'CRM · Tableau en direct',
+    incoming_call: 'Appel entrant',
+    returning_customer: '⭐ Client fidèle',
+    previous_orders: 'Commandes précédentes',
+    customer_name: 'Nom du client',
+    customer_name_placeholder: 'Entrer le nom...',
+    order: 'Commande',
+    order_placeholder: 'Shawarma poulet x2, sandwich falafel...',
+    total_da: 'Montant (DA)',
+    total_placeholder: '0 DA',
+    save_customer_order: '💾 Sauvegarder client/commande',
+    dismiss: '✕ Annuler',
+    simulate_call: '📞 Simuler un appel',
+    download_summary: 'Télécharger résumé',
+    download_json: 'Télécharger JSON',
+    close: 'Fermer',
+    demo_toolbar_title: 'Scripts démo',
+    demo_new_customer: 'Nouvel appel client',
+    demo_repeat: 'Client habituel',
+    demo_vip: 'Client VIP',
+    customers: 'Clients',
+    live_label: 'LIVE',
+    orders: 'Commandes',
+    pending_orders: 'En attente',
+    calls_today: "Appels d'aujourd'hui",
+    cash_today: "Caisse d'aujourd'hui",
+    search_placeholder: 'Rechercher par nom ou numéro...',
+    orders_feed: 'Flux des commandes',
+    add_order: 'Ajouter commande',
+    quick_pick: 'Choix rapide',
+    order_details: 'Détails de la commande',
+    order_total: 'Montant total (DA)',
+    submit_order: 'Valider commande ➔',
+    customer_orders: 'Commandes du client',
+    quick_chicken: '🫓 Shawarma poulet',
+    quick_meat: '🥩 Shawarma viande',
+    quick_sandwich: '🥙 Sandwich',
+    quick_salad: '🥗 Salade',
+    quick_meal: '🍽️ Menu complet',
+    quick_drink: '🥤 Boisson',
+    quick_kunafa: '🍯 Kunafa',
+    quick_icecream: '🍨 Glace',
+    quick_orange_juice: '🍊 Jus d’orange',
+    quick_lemon_mint: '🍋 Citron menthe',
+    quick_pomegranate_juice: '🧃 Jus de grenade',
+    quick_cocktail_juice: '🥤 Jus cocktail',
+    item_chicken: 'Shawarma poulet',
+    item_meat: 'Shawarma viande',
+    item_sandwich: 'Sandwich',
+    item_salad: 'Salade',
+    item_meal: 'Menu complet',
+    item_drink: 'Boisson',
+    item_kunafa: 'Kunafa',
+    item_icecream: 'Glace',
+    item_orange_juice: 'Jus d’orange',
+    item_lemon_mint: 'Citron menthe',
+    item_pomegranate_juice: 'Jus de grenade',
+    item_cocktail_juice: 'Jus cocktail',
+    order_input_placeholder: 'Écrivez la commande...',
+    order_total_placeholder: '0 DA',
+    no_customers: 'Aucun client pour le moment<br>attendre le premier appel',
+    no_orders: 'Aucune commande pour le moment<br>cliquez "Simuler un appel" pour tester',
+    unnamed: 'Sans nom',
+    orders_badge: '🛍',
+    calls_badge: '📞',
+    now: 'maintenant',
+    min_short: 'min',
+    hour_short: 'h',
+    status_pending: '⏳ En attente',
+    status_preparing: '🔥 Préparation',
+    status_ready: '✅ Prête',
+    status_done: '📦 Terminée',
+    toast_saved_customer: '✅ Client sauvegardé',
+    toast_saved_both: '✅ Client et commande sauvegardés',
+    toast_enter_order: '❌ Entrez les détails de commande',
+    toast_saved_order: '✅ Commande sauvegardée',
+    toast_summary_error: "❌ Échec du chargement du résumé du jour",
+    toast_summary_ready: '✅ Résumé prêt',
+    customer_edit_prompt: 'Entrez le nouveau nom du client',
+    customer_edit_title: 'Modifier client',
+    customer_delete_confirm: 'Supprimer ce client avec toutes ses commandes et appels ?',
+    toast_customer_updated: '✅ Client mis à jour',
+    toast_customer_deleted: '✅ Client supprimé',
+    action_edit: 'Modifier',
+    action_delete: 'Supprimer',
+    cash_suffix: 'DA'
+  }
+};
+
+function t(key) {
+  return TEXTS[currentLang][key] || key;
+}
+
+function parseAmount(raw) {
+  if (raw === null || raw === undefined) return 0;
+  const sanitized = String(raw).replace(/\s/g, '').replace(',', '.');
+  const match = sanitized.match(/-?\d+(\.\d+)?/);
+  const parsed = match ? parseFloat(match[0]) : 0;
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
+function formatMoney(raw) {
+  const amount = parseAmount(raw);
+  if (amount <= 0) return raw || '';
+  return `${Math.round(amount)} ${t('cash_suffix')}`;
+}
+
+async function apiFetch(url, options = {}) {
+  const controller = new AbortController();
+  const timeoutMs = options.timeoutMs || 12000;
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, {
+      ...options,
+      signal: controller.signal
+    });
+    return res;
+  } catch (err) {
+    if (err.name === 'AbortError') {
+      throw new Error(`Request timeout: ${url}`);
+    }
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function apiJson(url, options = {}) {
+  const res = await apiFetch(url, options);
+  let payload = null;
+  try {
+    payload = await res.json();
+  } catch (err) {
+    payload = null;
+  }
+  if (!res.ok) {
+    const backendMessage = payload?.error?.message || payload?.message || `HTTP ${res.status}`;
+    throw new Error(backendMessage);
+  }
+  return payload;
+}
+
+function toggleLang() {
+  currentLang = currentLang === 'ar' ? 'fr' : 'ar';
+  applyTranslations();
+  renderCustomers(allCustomers);
+  renderOrders(allOrders);
+  if (selectedCustomer) {
+    document.getElementById('sel-name').textContent = selectedCustomer.name || t('unnamed');
+  }
+}
+
+function applyTranslations() {
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.dataset.i18n;
+    el.textContent = t(key);
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+    const key = el.dataset.i18nPlaceholder;
+    el.placeholder = t(key);
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+    const key = el.dataset.i18nHtml;
+    el.innerHTML = t(key);
+  });
+
+  document.getElementById('quick-chicken').textContent = t('quick_chicken');
+  document.getElementById('quick-meat').textContent = t('quick_meat');
+  document.getElementById('quick-sandwich').textContent = t('quick_sandwich');
+  document.getElementById('quick-salad').textContent = t('quick_salad');
+  document.getElementById('quick-meal').textContent = t('quick_meal');
+  document.getElementById('quick-drink').textContent = t('quick_drink');
+  document.getElementById('quick-kunafa').textContent = t('quick_kunafa');
+  document.getElementById('quick-icecream').textContent = t('quick_icecream');
+  document.getElementById('quick-orange-juice').textContent = t('quick_orange_juice');
+  document.getElementById('quick-lemon-mint').textContent = t('quick_lemon_mint');
+  document.getElementById('quick-pomegranate-juice').textContent = t('quick_pomegranate_juice');
+  document.getElementById('quick-cocktail-juice').textContent = t('quick_cocktail_juice');
+  document.getElementById('btn-submit-order').textContent = t('submit_order');
+  document.getElementById('ws-label').textContent = ws?.readyState === WebSocket.OPEN ? t('ws_connected') : t('ws_reconnecting');
+  document.getElementById('stat-cash').textContent = `${Math.round(cashDisplayedValue)} ${t('cash_suffix')}`;
+  if (latestSummaryPayload) {
+    renderSummaryPayload(latestSummaryPayload);
+  }
+
+  document.getElementById('lang-fr').classList.toggle('active-lang', currentLang === 'fr');
+  document.getElementById('lang-ar').classList.toggle('active-lang', currentLang === 'ar');
+}
+
+// ════════════════════════════════════
+//  WEBSOCKET
+// ════════════════════════════════════
+function connectWS() {
+  const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+  ws = new WebSocket(`${proto}//${location.host}`);
+
+  ws.onopen = () => {
+    document.getElementById('ws-dot').classList.add('live');
+    document.getElementById('ws-label').textContent = t('ws_connected');
+  };
+
+  ws.onclose = () => {
+    document.getElementById('ws-dot').classList.remove('live');
+    document.getElementById('ws-label').textContent = t('ws_reconnecting');
+    setTimeout(connectWS, 3000);
+  };
+
+  ws.onmessage = (e) => {
+    const msg = JSON.parse(e.data);
+    switch (msg.type) {
+      case 'incoming_call': handleIncomingCall(msg.data); break;
+      case 'stats': updateStats(msg.data); break;
+      case 'new_order': handleNewOrder(msg.data); break;
+      case 'refresh_orders': loadOrders(); break;
+    }
+  };
+}
+
+// ════════════════════════════════════
+//  INCOMING CALL HANDLER
+// ════════════════════════════════════
+function handleIncomingCall(data) {
+  currentCallData = data;
+  playRing();
+
+  document.getElementById('popup-phone').textContent = data.phone;
+  document.getElementById('popup-customer-id').value = data.id;
+  document.getElementById('popup-name').value = data.name || '';
+  if (data.last_order_suggestion) {
+    document.getElementById('popup-order').value = data.last_order_suggestion;
+    document.getElementById('popup-order').style.background = 'rgba(255,184,0,0.1)';
+  } else {
+    document.getElementById('popup-order').value = '';
+    document.getElementById('popup-order').style.background = '';
+  }
+  document.getElementById('popup-total').value = '';
+
+  const returning = data.call_count > 1;
+  document.getElementById('popup-returning').style.display = returning ? 'block' : 'none';
+
+  const historyBox = document.getElementById('popup-history-box');
+  if (data.orders && data.orders.length > 0) {
+    historyBox.style.display = 'block';
+    const list = document.getElementById('popup-history-list');
+    list.innerHTML = data.orders.slice(0, 4).map(o => `
+      <div class="prev-order-item">
+        <span class="order-txt">${o.items}${o.total ? ` · ${o.total}` : ''}</span>
+        <span>${formatDate(o.created_at)}</span>
+      </div>
+    `).join('');
+  } else {
+    historyBox.style.display = 'none';
+  }
+
+  document.getElementById('call-popup').classList.add('visible');
+  if (data.name) document.getElementById('popup-order').focus();
+  else document.getElementById('popup-name').focus();
+
+  // Auto-reload customers
+  loadCustomers();
+}
+
+async function saveCallData() {
+  if (savingCall) return;
+  savingCall = true;
+  document.getElementById('btn-save-call').disabled = true;
+  const id = document.getElementById('popup-customer-id').value;
+  const name = document.getElementById('popup-name').value.trim();
+  const items = document.getElementById('popup-order').value.trim();
+  const total = document.getElementById('popup-total').value.trim();
+
+  if (!id) {
+    savingCall = false;
+    document.getElementById('btn-save-call').disabled = false;
+    return;
+  }
+
+  try {
+    if (name) {
+      await apiJson(`/api/customers/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, notes: '' })
+      });
+    }
+
+    if (items) {
+      await apiJson('/api/order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ customer_id: id, items, total })
+      });
+    }
+
+    dismissCall();
+    loadCustomers();
+    loadOrders();
+    showToast(items ? t('toast_saved_both') : t('toast_saved_customer'));
+  } catch (err) {
+    showToast(err.message, true);
+  } finally {
+    savingCall = false;
+    document.getElementById('btn-save-call').disabled = false;
+  }
+}
+
+function dismissCall() {
+  document.getElementById('call-popup').classList.remove('visible');
+  currentCallData = null;
+  stopRing();
+}
+
+// ════════════════════════════════════
+//  STATS
+// ════════════════════════════════════
+function updateStats(data) {
+  setStatNum('stat-customers', data.total_customers);
+  setStatNum('stat-orders', data.total_orders);
+  setStatNum('stat-pending', data.pending_orders);
+  setStatNum('stat-calls', data.calls_today);
+  animateCashStat(Number(data.cash_today || 0));
+}
+
+function animateCashStat(targetValue) {
+  const nextTarget = Number.isFinite(targetValue) ? targetValue : 0;
+  if (cashAnimationFrame) {
+    cancelAnimationFrame(cashAnimationFrame);
+    cashAnimationFrame = null;
+  }
+
+  const startValue = cashDisplayedValue;
+  const delta = nextTarget - startValue;
+  const duration = 650;
+  const start = performance.now();
+  const cashEl = document.getElementById('stat-cash');
+
+  const tick = (now) => {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    cashDisplayedValue = startValue + delta * eased;
+    cashEl.textContent = `${Math.round(cashDisplayedValue)} ${t('cash_suffix')}`;
+    if (progress < 1) {
+      cashAnimationFrame = requestAnimationFrame(tick);
+    } else {
+      cashDisplayedValue = nextTarget;
+      cashEl.textContent = `${Math.round(nextTarget)} ${t('cash_suffix')}`;
+      cashAnimationFrame = null;
+    }
+  };
+
+  cashEl.classList.remove('flash');
+  void cashEl.offsetWidth;
+  cashEl.classList.add('flash');
+  cashAnimationFrame = requestAnimationFrame(tick);
+}
+
+function setStatNum(id, val) {
+  const el = document.getElementById(id);
+  const current = parseInt(el.textContent) || 0;
+  if (current !== val) {
+    el.textContent = val;
+    el.classList.remove('flash');
+    void el.offsetWidth;
+    el.classList.add('flash');
+  }
+}
+
+// ════════════════════════════════════
+//  CUSTOMERS
+// ════════════════════════════════════
+async function loadCustomers() {
+  try {
+    allCustomers = await apiJson('/api/customers');
+    document.getElementById('cust-count').textContent = allCustomers.length;
+    renderCustomers(allCustomers);
+  } catch (err) {
+    showToast(err.message, true);
+  }
+}
+
+function renderCustomers(list) {
+  const el = document.getElementById('customers-list');
+  if (!list.length) {
+    el.innerHTML = `<div class="empty-state"><div class="empty-icon">👥</div><p>${t('no_customers')}</p></div>`;
+    return;
+  }
+  el.innerHTML = list.map(c => `
+    <div class="customer-item ${selectedCustomer?.id === c.id ? 'active' : ''}" onclick="selectCustomer(${c.id})">
+      <div class="customer-avatar">${c.name ? c.name[0].toUpperCase() : '?'}</div>
+      <div class="customer-info">
+        <div class="customer-name">${c.name || `<span style="color:var(--muted)">${t('unnamed')}</span>`}</div>
+        <div class="customer-phone">${c.phone}</div>
+      </div>
+      <div class="customer-badges">
+        ${c.order_count > 0 ? `<span class="badge orders">${t('orders_badge')} ${c.order_count}</span>` : ''}
+        ${c.call_count > 0 ? `<span class="badge calls">${t('calls_badge')} ${c.call_count}</span>` : ''}
+      </div>
+      <div class="customer-actions">
+        <button class="customer-action-btn" onclick="editCustomer(${c.id}, event)">${t('action_edit')}</button>
+        <button class="customer-action-btn delete" onclick="removeCustomer(${c.id}, event)">${t('action_delete')}</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterCustomers(q) {
+  const lower = q.toLowerCase();
+  const filtered = allCustomers.filter(c =>
+    c.phone.includes(q) ||
+    (c.name || '').toLowerCase().includes(lower)
+  );
+  renderCustomers(filtered);
+}
+
+function selectCustomer(id) {
+  selectedCustomer = allCustomers.find(c => c.id === id);
+  if (!selectedCustomer) return;
+
+  // Update UI
+  renderCustomers(allCustomers); // re-render with active class
+  const bar = document.getElementById('selected-customer-bar');
+  bar.classList.add('visible');
+  document.getElementById('sel-name').textContent = selectedCustomer.name || t('unnamed');
+  document.getElementById('sel-phone').textContent = selectedCustomer.phone;
+
+  document.getElementById('btn-submit-order').disabled = false;
+
+  // Load their orders
+  loadCustomerMiniOrders(id);
+}
+
+async function editCustomer(id, event) {
+  event.stopPropagation();
+  const customer = allCustomers.find((c) => c.id === id);
+  if (!customer) return;
+  const value = prompt(t('customer_edit_prompt'), customer.name || '');
+  if (value === null) return;
+  const name = value.trim();
+  try {
+    await apiJson(`/api/customers/${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, notes: customer.notes || '' })
+    });
+    await loadCustomers();
+    if (selectedCustomer?.id === id) {
+      selectedCustomer.name = name;
+      document.getElementById('sel-name').textContent = name || t('unnamed');
+    }
+    showToast(t('toast_customer_updated'));
+  } catch (err) {
+    showToast(err.message, true);
+  }
+}
+
+async function removeCustomer(id, event) {
+  event.stopPropagation();
+  if (!confirm(t('customer_delete_confirm'))) return;
+  try {
+    await apiJson(`/api/customers/${id}`, { method: 'DELETE' });
+    if (selectedCustomer?.id === id) {
+      clearSelectedCustomer();
+    }
+    await loadCustomers();
+    await loadOrders();
+    showToast(t('toast_customer_deleted'));
+  } catch (err) {
+    showToast(err.message, true);
+  }
+}
+
+async function loadCustomerMiniOrders(id) {
+  try {
+    const orders = await apiJson(`/api/customers/${id}/orders`);
+
+    const section = document.getElementById('customer-orders-mini');
+    const list = document.getElementById('mini-orders-list');
+
+    if (!orders.length) {
+      section.style.display = 'none';
+      return;
+    }
+
+    section.style.display = 'block';
+    list.innerHTML = orders.slice(0, 6).map(o => `
+      <div class="mini-order-row">
+        <div>
+          <div class="mini-order-items">${o.items}</div>
+          ${o.total ? `<div class="mini-order-meta">${formatMoney(o.total)}</div>` : ''}
+        </div>
+        <div class="mini-order-meta">${formatDate(o.created_at)}</div>
+      </div>
+    `).join('');
+  } catch (err) {
+    showToast(err.message, true);
+  }
+}
+
+function clearSelectedCustomer() {
+  selectedCustomer = null;
+  document.getElementById('selected-customer-bar').classList.remove('visible');
+  document.getElementById('btn-submit-order').disabled = true;
+  document.getElementById('order-items-input').value = '';
+  document.getElementById('order-total-input').value = '';
+  document.getElementById('customer-orders-mini').style.display = 'none';
+  renderCustomers(allCustomers);
+}
+
+// ════════════════════════════════════
+//  ORDERS
+// ════════════════════════════════════
+async function loadOrders() {
+  try {
+    allOrders = await apiJson('/api/orders');
+    renderOrders(allOrders);
+  } catch (err) {
+    showToast(err.message, true);
+  }
+}
+
+function renderOrders(orders) {
+  const el = document.getElementById('orders-feed');
+  if (!orders.length) {
+    el.innerHTML = `<div class="empty-state"><div class="empty-icon">🌙</div><p>${t('no_orders')}</p></div>`;
+    return;
+  }
+  el.innerHTML = orders.map(o => `
+    <div class="order-row" id="order-${o.id}">
+      <div class="order-status-badge status-${o.status}" onclick="cycleStatus(${o.id}, '${o.status}')">
+        ${statusLabel(o.status)}
+      </div>
+      <div class="order-info">
+        <div class="order-customer-name">${o.name || o.phone}</div>
+        <div class="order-items">${o.items}</div>
+        ${o.total ? `<div class="order-total">${formatMoney(o.total)}</div>` : ''}
+      </div>
+      <div class="order-time">${formatDate(o.created_at)}</div>
+    </div>
+  `).join('');
+}
+
+function handleNewOrder({ order, customer_id, all_orders }) {
+  // Reload everything
+  loadOrders();
+  if (selectedCustomer?.id === customer_id) {
+    loadCustomerMiniOrders(customer_id);
+  }
+}
+
+function statusLabel(s) {
+  return {
+    pending: t('status_pending'),
+    preparing: t('status_preparing'),
+    ready: t('status_ready'),
+    done: t('status_done')
+  }[s] || s;
+}
+
+const statusCycle = { pending: 'preparing', preparing: 'ready', ready: 'done', done: 'pending' };
+
+async function cycleStatus(id, current) {
+  const next = statusCycle[current] || 'pending';
+  try {
+    await apiJson(`/api/order/${id}/status`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status: next })
+    });
+    loadOrders();
+  } catch (err) {
+    showToast(err.message, true);
+  }
+}
+
+// ════════════════════════════════════
+//  ORDER FORM
+// ════════════════════════════════════
+function addToOrderKey(itemKey) {
+  const item = t(itemKey);
+  const ta = document.getElementById('order-items-input');
+  const separator = currentLang === 'ar' ? '، ' : ', ';
+  ta.value = ta.value ? ta.value + separator + item : item;
+  ta.focus();
+}
+
+async function submitOrder() {
+  if (orderSubmitting) return;
+  if (!selectedCustomer) return;
+  const items = document.getElementById('order-items-input').value.trim();
+  const total = document.getElementById('order-total-input').value.trim();
+  if (!items) { showToast(t('toast_enter_order')); return; }
+
+  orderSubmitting = true;
+  const btn = document.getElementById('btn-submit-order');
+  btn.disabled = true;
+  try {
+    await apiJson('/api/order', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ customer_id: selectedCustomer.id, items, total })
+    });
+    document.getElementById('order-items-input').value = '';
+    document.getElementById('order-total-input').value = '';
+    loadOrders();
+    loadCustomerMiniOrders(selectedCustomer.id);
+    showToast(t('toast_saved_order'));
+  } catch (err) {
+    showToast(err.message, true);
+  } finally {
+    orderSubmitting = false;
+    btn.disabled = false;
+    if (!selectedCustomer) btn.disabled = true;
+  }
+}
+
+// ════════════════════════════════════
+//  DEMO / UTILS
+// ════════════════════════════════════
+async function triggerDemoCall() {
+  const phones = ['+213770994431', '+213670439093', '+213550123456', '+213661987654'];
+  const phone = phones[Math.floor(Math.random() * phones.length)];
+  await apiJson('/demo/call', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ phone })
+  });
+}
+
+function randomUnknownPhone() {
+  return `+2136${Math.floor(10000000 + Math.random() * 89999999)}`;
+}
+
+async function simulateCallWithPhone(phone) {
+  await apiJson('/demo/call', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ phone })
+  });
+}
+
+async function getCustomerByPhone(phone) {
+  const customers = await apiJson('/api/customers');
+  return customers.find((c) => c.phone === phone);
+}
+
+async function ensureDemoOrders(phone, targetOrders, preferredTotal = '650') {
+  let customer = await getCustomerByPhone(phone);
+  if (!customer) {
+    await simulateCallWithPhone(phone);
+    customer = await getCustomerByPhone(phone);
+  }
+  if (!customer) return null;
+
+  const missing = Math.max(0, targetOrders - (customer.order_count || 0));
+  for (let i = 0; i < missing; i += 1) {
+    await apiJson('/api/order', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        customer_id: customer.id,
+        items: i === missing - 1 ? 'Shawarma combo' : 'Sandwich + Drink',
+        total: preferredTotal
+      })
+    });
+  }
+  return customer.id;
+}
+
+async function triggerScenarioCall(type) {
+  try {
+    if (type === 'new') {
+      await simulateCallWithPhone(randomUnknownPhone());
+      return;
+    }
+
+    if (type === 'repeat') {
+      await ensureDemoOrders(DEMO_PHONES.repeat, 3, '750');
+      await simulateCallWithPhone(DEMO_PHONES.repeat);
+      return;
+    }
+
+    if (type === 'vip') {
+      const customerId = await ensureDemoOrders(DEMO_PHONES.vip, 4, '950');
+      if (customerId) {
+        await apiJson('/api/order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            customer_id: customerId,
+            items: 'VIP family feast + extras',
+            total: '4200'
+          })
+        });
+      }
+      await simulateCallWithPhone(DEMO_PHONES.vip);
+    }
+  } catch (err) {
+    showToast(err.message, true);
+  }
+}
+
+function renderSummaryPayload(payload) {
+  const pretty = JSON.stringify(payload, null, 2);
+  document.getElementById('summary-json').textContent = pretty;
+}
+
+async function downloadTodaySummary() {
+  try {
+    latestSummaryPayload = await apiJson('/api/today-summary');
+    renderSummaryPayload(latestSummaryPayload);
+    document.getElementById('summary-modal').classList.add('visible');
+    showToast(t('toast_summary_ready'));
+  } catch (err) {
+    showToast(t('toast_summary_error'), true);
+  }
+}
+
+function downloadSummaryJson() {
+  if (!latestSummaryPayload) return;
+  const blob = new Blob([JSON.stringify(latestSummaryPayload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `shawarma-summary-${latestSummaryPayload.date}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function closeSummaryModal() {
+  document.getElementById('summary-modal').classList.remove('visible');
+}
+
+function formatDate(str) {
+  if (!str) return '';
+  const d = new Date(str + (str.endsWith('Z') ? '' : 'Z'));
+  const now = new Date();
+  const diff = (now - d) / 1000;
+  if (diff < 60) return t('now');
+  if (diff < 3600) return `${Math.floor(diff/60)} ${t('min_short')}`;
+  if (diff < 86400) return `${Math.floor(diff/3600)} ${t('hour_short')}`;
+  return d.toLocaleDateString(currentLang === 'ar' ? 'ar-DZ' : 'fr-DZ', { month: 'short', day: 'numeric' });
+}
+
+function showToast(msg, isError = false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.borderColor = isError ? 'var(--red)' : 'var(--green)';
+  t.style.color = isError ? 'var(--red)' : 'var(--green)';
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// Simple audio ring using Web Audio API
+let ringInterval = null;
+function playRing() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    let count = 0;
+    ringInterval = setInterval(() => {
+      if (count++ > 5) { stopRing(); return; }
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.connect(g); g.connect(ctx.destination);
+      o.frequency.value = 880;
+      g.gain.setValueAtTime(0.15, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+      o.start(ctx.currentTime);
+      o.stop(ctx.currentTime + 0.3);
+    }, 800);
+  } catch(e) {}
+}
+
+function stopRing() {
+  if (ringInterval) { clearInterval(ringInterval); ringInterval = null; }
+}
+
+// ════════════════════════════════════
+//  INIT
+// ════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  if (DEMO_MODE) {
+    document.getElementById('demo-toolbar').style.display = 'flex';
+  }
+  applyTranslations();
+  connectWS();
+  loadCustomers();
+  loadOrders();
+  // Periodic refresh
+  setInterval(() => { loadCustomers(); loadOrders(); }, 30000);
+});
+
+// Close popup on backdrop click
+document.getElementById('call-popup').addEventListener('click', (e) => {
+  if (e.target === document.getElementById('call-popup')) dismissCall();
+});
+
+// Enter key in popup form
+document.getElementById('popup-name').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('popup-order').focus();
+});
+
+document.getElementById('popup-order').addEventListener('focus', function() {
+  this.style.background = '';
+});
+
+document.getElementById('summary-modal').addEventListener('click', (e) => {
+  if (e.target === document.getElementById('summary-modal')) closeSummaryModal();
+});
+</script>
+</body>
+</html>
