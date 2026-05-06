@@ -216,10 +216,13 @@ header {
   background: var(--surface);
   padding: 14px 24px;
   text-align: center;
-  transition: background 0.3s;
+  transition: background 0.3s, transform 0.2s;
 }
 
-.stat-item:hover { background: var(--card); }
+.stat-item:hover {
+  background: var(--card);
+  transform: translateY(-1px);
+}
 
 .stat-num {
   font-family: 'Syne', sans-serif;
@@ -318,6 +321,7 @@ header {
   display: flex;
   align-items: center;
   gap: 10px;
+  position: relative;
 }
 
 .customer-item:hover { background: rgba(0,212,255,0.05); }
@@ -391,7 +395,6 @@ header {
   background: rgba(255,68,102,0.08);
 }
 .customer-action-btn.delete:hover { border-color: var(--red); color: var(--red); }
-}
 
 .badge {
   font-size: 9px;
@@ -613,8 +616,6 @@ header {
 .btn-dismiss:hover { border-color: var(--red); color: var(--red); }
 
 /* ─── CENTER CONTENT (orders feed) ─── */
-.activity-feed { padding: 0; }
-
 .order-row {
   padding: 14px 20px;
   border-bottom: 1px solid rgba(0,212,255,0.06);
@@ -622,7 +623,10 @@ header {
   align-items: flex-start;
   gap: 14px;
   animation: slide-in 0.3s ease;
+  transition: background 0.2s;
 }
+
+.order-row:hover { background: rgba(0,212,255,0.02); }
 
 @keyframes slide-in {
   from { opacity: 0; transform: translateX(-10px); }
@@ -662,6 +666,12 @@ header {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  transition: color 0.3s;
+}
+
+.order-row:hover .order-items {
+  color: var(--white);
+  white-space: normal; /* reveal full text on hover */
 }
 
 .order-total {
@@ -747,6 +757,7 @@ header {
   cursor: pointer;
   transition: all 0.15s;
   text-align: center;
+  position: relative;
 }
 
 .quick-item-btn:hover {
@@ -1845,7 +1856,7 @@ function renderOrders(orders) {
       </div>
       <div class="order-info">
         <div class="order-customer-name">${o.name || o.phone}</div>
-        <div class="order-items">${o.items}</div>
+        <div class="order-items" title="${o.items}">${o.items}</div>
         ${o.total ? `<div class="order-total">${formatMoney(o.total)}</div>` : ''}
       </div>
       <div class="order-time">${formatDate(o.created_at)}</div>
@@ -2121,6 +2132,13 @@ document.getElementById('popup-order').addEventListener('focus', function() {
 
 document.getElementById('summary-modal').addEventListener('click', (e) => {
   if (e.target === document.getElementById('summary-modal')) closeSummaryModal();
+});
+
+// ESC key to dismiss call popup
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && document.getElementById('call-popup').classList.contains('visible')) {
+    dismissCall();
+  }
 });
 </script>
 </body>

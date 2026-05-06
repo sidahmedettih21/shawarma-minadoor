@@ -24,10 +24,11 @@ async function run() {
   });
   assert(demoCall.success === true, 'demo call should return success=true');
 
-  const customers = await getJson('/api/customers');
-  const customer = customers.find((c) => c.phone === phone);
+  let customers = await getJson('/api/customers');
+  let customer = customers.find((c) => c.phone === phone);
   assert(customer, 'customer from demo call should exist');
 
+  // Create order
   const orderRes = await getJson('/api/order', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -39,6 +40,28 @@ async function run() {
   });
   assert(orderRes.success === true, 'order creation should return success=true');
 
+  // Find the order ID from customer orders
+  const orders = await getJson(`/api/customers/${customer.id}/orders`);
+  const createdOrder = orders[0];
+  assert(createdOrder, 'created order should appear in list');
+
+  // Update order
+  const updateRes = await getJson(`/api/order/${createdOrder.id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ items: 'QA updated combo', total: '1450' })
+  });
+  assert(updateRes.success === true, 'order update should succeed');
+
+  // Delete order
+  const deleteRes = await getJson(`/api/order/${createdOrder.id}`, { method: 'DELETE' });
+  assert(deleteRes.success === true, 'order delete should succeed');
+
+  // Backend search
+  const searchRes = await getJson('/api/customers/search?q=shawarma');
+  assert(Array.isArray(searchRes), 'search should return an array');
+
+  // Today summary
   const todaySummary = await getJson('/api/today-summary');
   assert(todaySummary && typeof todaySummary === 'object', 'today summary should be an object');
   assert(Array.isArray(todaySummary.orders_list), 'orders_list should be an array');
